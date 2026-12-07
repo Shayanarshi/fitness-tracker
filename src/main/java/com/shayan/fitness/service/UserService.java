@@ -3,8 +3,10 @@ package com.shayan.fitness.service;
 import com.shayan.fitness.dto.RegisterRequest;
 import com.shayan.fitness.dto.UserResponse;
 import com.shayan.fitness.model.User;
+import com.shayan.fitness.model.UserRole;
 import com.shayan.fitness.repository.UserRepository;
 import lombok.RequiredArgsConstructor;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
 import java.time.Instant;
@@ -18,12 +20,17 @@ import java.util.List;
 public class UserService {
 
     private final UserRepository userRepository;
+    private final PasswordEncoder passwordEncoder;
+
     public UserResponse register(RegisterRequest request) {
+        UserRole role = request.getRole() !=null ? request.getRole()
+                :UserRole.USER;
         User user = User.builder()
                 .email(request.getEmail())
                 .firstName(request.getFirstName())
                 .lastName(request.getLastName())
-                .password(request.getPassword())
+                .password(passwordEncoder.encode(request.getPassword()))
+                .role(role)
                 .build();
 
         //  Using Constructor
@@ -51,7 +58,7 @@ public class UserService {
        return mapToResponse(savedUser);
     }
 
-    private UserResponse mapToResponse(User savedUser) {
+    public UserResponse mapToResponse(User savedUser) {
         UserResponse response = new UserResponse();
         response.setId(savedUser.getId());
         response.setEmail(savedUser.getEmail());

@@ -7,6 +7,7 @@ import com.shayan.fitness.dto.UserResponse;
 import com.shayan.fitness.model.User;
 import com.shayan.fitness.security.JwtUtils;
 import com.shayan.fitness.service.UserService;
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -25,7 +26,7 @@ public class AuthController {
 
 
     @PostMapping("/register")
-    public ResponseEntity<UserResponse> register(@RequestBody RegisterRequest registerRequest){
+    public ResponseEntity<UserResponse> register( @Valid @RequestBody RegisterRequest registerRequest){
         return ResponseEntity.ok(userService.register(registerRequest));
     }
 

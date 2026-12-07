@@ -1,5 +1,7 @@
 package com.shayan.fitness.controller;
 
+import com.shayan.fitness.dto.RegisterRequest;
+import com.shayan.fitness.dto.UserResponse;
 import com.shayan.fitness.model.User;
 import com.shayan.fitness.service.UserService;
 import lombok.RequiredArgsConstructor;
@@ -13,14 +15,11 @@ import org.springframework.web.bind.annotation.RestController;
 @RequiredArgsConstructor
 public class AuthController {
 
-
     private final UserService userService;
 
-
-
     @PostMapping("/register")
-    public User register(@RequestBody User user){
-        return userService.register(user);
+    public UserResponse register(@RequestBody RegisterRequest registerRequest){
+        return userService.register(registerRequest);
     }
 
 }

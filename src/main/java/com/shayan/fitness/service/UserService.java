@@ -19,7 +19,15 @@ public class UserService {
 
     private final UserRepository userRepository;
     public UserResponse register(RegisterRequest request) {
-        User user = new User(
+        User user = User.builder()
+                .email(request.getEmail())
+                .firstName(request.getFirstName())
+                .lastName(request.getLastName())
+                .password(request.getPassword())
+                .build();
+
+        //  Using Constructor
+      /*  User user = new User(
                 null,
                 request.getEmail(),
                 request.getPassword(),
@@ -37,7 +45,8 @@ public class UserService {
                 List.of(),
                 List.of()
 
-        );
+        );*/
+
         User savedUser = userRepository.save(user);
        return mapToResponse(savedUser);
     }
